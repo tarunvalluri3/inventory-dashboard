@@ -1,0 +1,134 @@
+/* Root */
+.inventory-page-root {
+  padding: 16px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #111;
+}
+
+/* Top primary buttons */
+.top-area {
+  margin-bottom: 12px;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  min-width: 110px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.btn-in {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+.btn-out {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+/* Horizontal tabs */
+.tabs-row {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.tab-h {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fafafa;
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab-h.active {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+.tab-count {
+  background: #000;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Filters */
+.filters-row {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: end;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.05);
+  background: #fafafa;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.f-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.f-select,
+.f-input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  color: #111;
+  width: 200px;
+  box-sizing: border-box;
+}
+
+/* table wrapper */
+.table-area {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .f-select,
+  .f-input {
+    width: 100%;
+  }
+}

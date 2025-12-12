@@ -1,0 +1,131 @@
+:root {
+  --black-100: #000000;
+  --black-90: #0a0a0a;
+  --black-80: #111111;
+  --black-70: #1a1a1a;
+
+  --white-100: #ffffff;
+  --white-90: #f5f5f5;
+
+  --sidebar-width: 260px;
+  --mobile-sidebar-width: 220px;
+
+  --font-family: "Inter", system-ui, Arial;
+}
+
+/* MOBILE TOPBAR */
+.sb-topbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--black-80);
+  color: var(--white-100);
+  border-bottom: 1px solid var(--black-70);
+}
+
+.sb-hamburger {
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--black-70);
+  color: var(--white-100);
+  cursor: pointer;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--mobile-sidebar-width);
+  padding: 26px 18px;
+  background: linear-gradient(to bottom, var(--black-100), var(--black-80));
+  transform: translateX(-110%);
+  transition: transform 220ms ease;
+  z-index: 50;
+
+  display: flex;
+  flex-direction: column;
+  /* Justify all content at top now */
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* LOGO */
+.sb-logo {
+  color: var(--white-100);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* MENU (now at the top by default) */
+.sb-menu {
+  height: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* MENU LINKS */
+.menu-link {
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--white-90);
+  border-radius: 8px;
+  display: block;
+  font-weight: 500;
+  transition: 150ms ease;
+}
+
+.menu-link:hover {
+  background: var(--black-70);
+  color: var(--white-100);
+}
+
+.menu-link.active {
+  background: var(--white-100);
+  color: var(--black-100);
+  font-weight: 600;
+}
+
+/* REMOVE FOOTER COMPLETELY */
+.sb-footer {
+  display: none;
+}
+
+/* OVERLAY */
+.sb-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 200ms ease;
+  z-index: 40;
+}
+
+.sb-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* DESKTOP MODE */
+@media (min-width: 768px) {
+  .sb-topbar { display: none; }
+
+  .sidebar {
+    transform: translateX(0);
+    width: var(--sidebar-width);
+  }
+
+  .sb-overlay { display: none; }
+}

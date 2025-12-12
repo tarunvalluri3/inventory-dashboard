@@ -1,0 +1,169 @@
+/* table-section holds table + totals */
+.table-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* table-wrap provides horizontal scroll when needed without breaking layout */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 6px; /* small padding so horizontal scrollbar doesn't touch edge */
+  box-sizing: border-box;
+}
+
+/* table */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px; /* allow scroll on very small screens but keep columns readable */
+  font-size: 14px;
+}
+
+/* header */
+.inv-table thead th {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, #fafafa, #f6f6f6);
+  z-index: 2;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #eee;
+  color: #111;
+}
+
+/* body cells */
+.inv-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f2f2f2;
+  color: #111;
+  vertical-align: middle;
+}
+
+/* hover */
+.inv-table tbody tr:hover td {
+  background: #fbfbfb;
+}
+
+/* monospace small text for id/numbers (last5 shown) */
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size: 13px;
+  color: #222;
+  word-break: break-word;
+}
+
+/* empty text */
+.empty-text {
+  color: #666;
+  padding: 12px;
+  text-align: center;
+}
+
+/* highlighting no match */
+.no-data {
+  color: #b00000;
+  font-weight: 700;
+}
+
+/* totals block (aligned right) */
+.inventory-total-below {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+/* inner container to keep label + value together */
+.total-block {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* label */
+.total-label {
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* primary value style (dark pill) */
+.total-value {
+  background: linear-gradient(180deg, #0a0a0a, #111111);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+/* value out style (gray pill with left accent) */
+.total-value-out {
+  background: linear-gradient(180deg, #f6f6f6, #f3f3f3);
+  color: #111;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.06);
+  padding-left: 20px;
+}
+.total-value-out::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 6px;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.08));
+}
+
+/* responsive adjustments */
+@media (max-width: 900px) {
+  .inv-table {
+    min-width: 640px;
+    font-size: 13px;
+  }
+  .inv-table thead th,
+  .inv-table tbody td {
+    padding: 8px 10px;
+  }
+  .total-value,
+  .total-value-out {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+/* very small screens */
+@media (max-width: 420px) {
+  .inv-table {
+    min-width: 580px;
+    font-size: 12px;
+  }
+  .mono {
+    font-size: 12px;
+  }
+  .inv-table thead th,
+  .inv-table tbody td {
+    padding: 6px 8px;
+  }
+  .inventory-total-below {
+    padding-right: 4px;
+  }
+  .total-label { display: none; } /* compact total on tiny screens */
+}

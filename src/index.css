@@ -1,0 +1,111 @@
+/* -----------------------------------------------------
+   GLOBAL ROOT VARIABLES
+----------------------------------------------------- */
+:root {
+  --font-family: "Inter", system-ui, Arial;
+
+  --black-100: #000000;
+  --black-90: #0a0a0a;
+  --black-80: #111111;
+  --black-70: #1a1a1a;
+
+  --white-100: #ffffff;
+  --white-90: #f5f5f5;
+
+  --sidebar-width: 260px;
+  --mobile-sidebar-width: 220px;
+}
+
+/* -----------------------------------------------------
+   RESET
+----------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--white-100);
+  color: var(--black-100);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -----------------------------------------------------
+   LAYOUT: SIDEBAR + MAIN CONTENT
+----------------------------------------------------- */
+.app-layout {
+  min-height: 100vh;
+  display: block;
+  background: var(--white-100);
+}
+
+/* Desktop layout */
+@media (min-width: 768px) {
+  .app-layout {
+    display: flex;
+  }
+
+  .main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 767px) {
+  .main-content {
+    width: 100%;
+  }
+}
+
+/* -----------------------------------------------------
+   MAIN CONTENT AREA
+----------------------------------------------------- */
+.main-content {
+  padding: 28px;
+  min-height: 100vh;
+  background: var(--white-100);
+}
+
+/* -----------------------------------------------------
+   PAGE TYPOGRAPHY
+----------------------------------------------------- */
+.page h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--black-100);
+  margin-bottom: 12px;
+}
+
+.page p {
+  font-size: 1rem;
+  color: var(--black-70);
+}
+
+/* -----------------------------------------------------
+   UTILITY CLASSES (OPTIONAL)
+----------------------------------------------------- */
+.text-white {
+  color: var(--white-100);
+}
+
+.text-black {
+  color: var(--black-100);
+}
+
+.bg-black {
+  background: var(--black-100);
+}
+
+.bg-white {
+  background: var(--white-100);
+}
